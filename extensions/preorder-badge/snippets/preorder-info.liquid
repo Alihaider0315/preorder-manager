@@ -1,0 +1,22 @@
+{% comment %}
+  Pre-Order info snippet.
+  Expects: product (defaults to the global product object)
+  Reads metafields set by the Pre-Order Manager admin:
+    product.metafields.preorder.enabled   (boolean)
+    product.metafields.preorder.ship_date (date, 1970-01-01 = unset)
+    product.metafields.preorder.message   (single line text)
+{% endcomment %}
+
+{% assign preorder_product = product %}
+{% if preorder_product and preorder_product.metafields.preorder.enabled.value %}
+  {% assign ship_date = preorder_product.metafields.preorder.ship_date.value %}
+  {% assign preorder_message = preorder_product.metafields.preorder.message.value %}
+  <div class="preorder-badge" role="status">
+    <span class="preorder-badge__label">
+      Pre-Order{% if ship_date and ship_date != '1970-01-01' %} &mdash; ships {{ ship_date | date: '%d %b %Y' }}{% endif %}
+    </span>
+    {% if preorder_message and preorder_message != blank %}
+      <span class="preorder-badge__message">{{ preorder_message }}</span>
+    {% endif %}
+  </div>
+{% endif %}

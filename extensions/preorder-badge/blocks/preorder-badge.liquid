@@ -1,0 +1,65 @@
+{% comment %}
+  Pre-Order Badge — theme app block.
+  Add this block to the product template in the theme editor.
+  It renders only when preorder.enabled is true for the product, and it
+  relabels the theme's add-to-cart / buy buttons to "Pre-Order Now" via a
+  small inline script (themes differ, so the script targets the standard
+  product-form submit buttons and falls back gracefully).
+{% endcomment %}
+
+{% if product and product.metafields.preorder.enabled.value %}
+  {% render 'preorder-info', product: product %}
+
+  <script>
+    (function () {
+      var form = document.querySelector('form[action*="/cart/add"]');
+      if (!form) return;
+      var buttons = form.querySelectorAll(
+        'button[type="submit"], input[type="submit"], button[name="add"]'
+      );
+      buttons.forEach(function (btn) {
+        if (btn.dataset.preorderLabelApplied) return;
+        btn.dataset.preorderLabelApplied = 'true';
+        var label = btn.querySelector('span') || btn;
+        if (label && label.textContent.trim()) {
+          label.textContent = {{ block.settings.button_label | default: 'Pre-Order Now' | json }};
+        }
+      });
+    })();
+  </script>
+
+  {% if block.settings.show_styles %}
+    <style>
+      .preorder-badge {
+        display: block;
+        margin: 0.75rem 0;
+        padding: 0.75rem 1rem;
+        border: 1px solid currentColor;
+        border-radius: 0.5rem;
+      }
+      .preorder-badge__label { font-weight: 600; display: block; }
+      .preorder-badge__message { display: block; margin-top: 0.25rem; }
+    </style>
+  {% endif %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Pre-Order Badge",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Pre-order button label",
+      "default": "Pre-Order Now"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_styles",
+      "label": "Use built-in badge styles",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
