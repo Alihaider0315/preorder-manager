@@ -1,7 +1,8 @@
 {% comment %}
   Pre-Order Badge — theme app block.
   Add this block to the product template in the theme editor.
-  It renders only when preorder.enabled is true for the product, and it
+  It renders only when preorder.enabled is true for the product (metafields
+  written by the Pre-Order Manager admin, namespace "preorder"), and it
   relabels the theme's add-to-cart / buy buttons to "Pre-Order Now" via a
   small inline script (themes differ, so the script targets the standard
   product-form submit buttons and falls back gracefully).
@@ -28,19 +29,18 @@
     })();
   </script>
 
-  {% if block.settings.show_styles %}
-    <style>
-      .preorder-badge {
-        display: block;
-        margin: 0.75rem 0;
-        padding: 0.75rem 1rem;
-        border: 1px solid currentColor;
-        border-radius: 0.5rem;
-      }
-      .preorder-badge__label { font-weight: 600; display: block; }
-      .preorder-badge__message { display: block; margin-top: 0.25rem; }
-    </style>
-  {% endif %}
+  <style>
+    .preorder-badge {
+      display: block;
+      margin: 0.75rem 0;
+      padding: 0.75rem 1rem;
+      background: {{ block.settings.background_color }};
+      color: {{ block.settings.text_color }};
+      border-radius: {{ block.settings.corner_radius }}px;
+    }
+    .preorder-badge__label { font-weight: 700; display: block; }
+    .preorder-badge__message { display: block; margin-top: 0.25rem; }
+  </style>
 {% endif %}
 
 {% schema %}
@@ -55,10 +55,31 @@
       "default": "Pre-Order Now"
     },
     {
-      "type": "checkbox",
-      "id": "show_styles",
-      "label": "Use built-in badge styles",
-      "default": true
+      "type": "color",
+      "id": "background_color",
+      "label": "Badge background color",
+      "default": "#FF6B00"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Badge text color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Badge corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pre-Order Badge"
     }
   ]
 }

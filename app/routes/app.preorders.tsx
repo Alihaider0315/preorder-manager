@@ -250,6 +250,9 @@ function ProductPreorderForm({ product }: { product: PreorderProduct }) {
 
   return (
     <Card>
+      {/* Every field the action reads must carry a `name` — Polaris inputs
+          without one update React state but are silently dropped from the
+          form submission (this caused ship dates/messages to "not save"). */}
       <Form method="post">
         <input type="hidden" name="productId" value={product.id} />
         <input
@@ -287,6 +290,7 @@ function ProductPreorderForm({ product }: { product: PreorderProduct }) {
           />
           <TextField
             label="Expected ship date"
+            name="shipDate"
             type="date"
             value={shipDate}
             onChange={setShipDate}
@@ -295,6 +299,7 @@ function ProductPreorderForm({ product }: { product: PreorderProduct }) {
           />
           <TextField
             label="Custom pre-order message"
+            name="message"
             value={message}
             onChange={setMessage}
             autoComplete="off"

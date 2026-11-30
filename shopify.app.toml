@@ -4,10 +4,21 @@
 name = "Pre-Order Manager"
 client_id = "05214e6719e5002b8d6aecfb08228b23"
 handle = "pre-order-manager"
+application_url = "https://preorder-manager-alpha.vercel.app"
+embedded = true
+
+[auth]
+redirect_urls = [
+  "https://preorder-manager-alpha.vercel.app/auth/callback",
+  "https://preorder-manager-alpha.vercel.app/auth/shopify/callback",
+  "https://preorder-manager-alpha.vercel.app/api/auth/callback",
+]
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "read_products,write_products,write_metafields,read_orders"
+# NOTE: write_metafields was rejected by the Dev Dashboard as invalid (2026-11-30);
+# product metafields are written under write_products.
+scopes = "read_products,write_products,read_orders"
 
 [webhooks]
 api_version = "2024-10"
