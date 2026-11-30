@@ -12,8 +12,10 @@ badge and a pre-order call to action, per product, in a couple of clicks.
 
 - **Per-product pre-order toggle** — on/off for each product, from one admin
   page (`Pre-orders` in the app nav) listing the first 50 products with
-  status and inventory.
+  status and inventory. A search box filters by product title, so merchants
+  with large catalogues can reach products beyond the first 50.
 - **Expected ship date** — a date per product, shown on the storefront.
+  Past dates are rejected on save.
 - **Custom message** — e.g. “Available for pre-order — reserve yours today”.
 - **Metafield-first storage** — settings live in product metafields, so the
   storefront and the admin can never drift out of sync:

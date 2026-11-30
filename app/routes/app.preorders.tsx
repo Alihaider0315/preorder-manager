@@ -33,8 +33,8 @@ import prisma from "../db.server";
  */
 
 const PRODUCTS_QUERY = `#graphql
-  query PreorderProducts {
-    products(first: 50) {
+  query PreorderProducts($query: String) {
+    products(first: 50, query: $query) {
       nodes {
         id
         title
@@ -101,7 +101,16 @@ export type PreorderProduct = {
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin } = await authenticate.admin(request);
 
-  const response = await admin.graphql(PRODUCTS_QUERY);
+  // Search box: ?q= matches product titles (Shopify search syntax, e.g.
+  // "hoodie" or "title:*hoodie*"). Empty = first 50 products. The list is
+  // capped at 50 by the query, so searching is how merchants reach
+  // products beyond the first page of a large catalogue.
+  const url = new URL(request.url);
+  const q = (url.searchParams.get("q") ?? "").trim();
+
+  const response = await admin.graphql(PRODUCTS_QUERY, {
+    variables: { query: q || null },
+  });
   const responseJson = await response.json();
 
   const nodes: ProductNode[] =
@@ -118,7 +127,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     message: node.message?.value ?? "",
   }));
 
-  return json({ products });
+  return json({ products, q, capped: products.length === 50 });
 };
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -141,6 +150,19 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       { ok: false, errors: ["Expected ship date must be a valid date."] },
       { status: 400 },
     );
+  }
+  if (enabled && shipDate) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (Date.parse(shipDate) < today.getTime()) {
+      return json(
+        {
+          ok: false,
+          errors: ["Expected ship date cannot be in the past."],
+        },
+        { status: 400 },
+      );
+    }
   }
 
   const metafields = [
@@ -290,8 +312,9 @@ function ProductPreorderForm({ product }: { product: PreorderProduct }) {
 }
 
 export default function PreordersPage() {
-  const { products } = useLoaderData<typeof loader>();
+  const { products, q, capped } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
+  const [search, setSearch] = useState(q);
 
   return (
     <Page>
@@ -309,6 +332,35 @@ export default function PreordersPage() {
                 metafields (namespace <code>preorder</code>) and shown on the
                 storefront by the Pre-Order Badge theme extension.
               </Text>
+
+              <Card>
+                <Form method="get">
+                  <InlineStack gap="300" blockAlign="end">
+                    <div style={{ flexGrow: 1 }}>
+                      <TextField
+                        label="Search products"
+                        name="q"
+                        value={search}
+                        onChange={setSearch}
+                        autoComplete="off"
+                        placeholder="Search by product title, e.g. hoodie"
+                      />
+                    </div>
+                    <Button submit variant="primary">
+                      Search
+                    </Button>
+                    {q ? (
+                      <Button url="/app/preorders">Clear</Button>
+                    ) : null}
+                  </InlineStack>
+                </Form>
+              </Card>
+              {capped ? (
+                <Banner tone="info">
+                  Showing the first 50 matching products — narrow your search
+                  to find a specific product.
+                </Banner>
+              ) : null}
 
               {actionData?.ok ? (
                 <Banner tone="success">Pre-order settings saved.</Banner>
