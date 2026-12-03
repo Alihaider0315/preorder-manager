@@ -1,0 +1,8 @@
+api_version = "2024-10"
+
+[[extensions]]
+name = "Pre-Order Badge"
+handle = "preorder-badge"
+type = "theme"
+uid = "preorder-badge-00000000-0000-4000-8000-000000000001"
+description = "Shows a pre-order badge, expected ship date and message on product pages when the product's preorder.enabled metafield is true."

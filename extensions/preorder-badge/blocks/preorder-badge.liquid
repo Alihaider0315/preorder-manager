@@ -1,0 +1,86 @@
+{% comment %}
+  Pre-Order Badge — theme app block.
+  Add this block to the product template in the theme editor.
+  It renders only when preorder.enabled is true for the product (metafields
+  written by the Pre-Order Manager admin, namespace "preorder"), and it
+  relabels the theme's add-to-cart / buy buttons to "Pre-Order Now" via a
+  small inline script (themes differ, so the script targets the standard
+  product-form submit buttons and falls back gracefully).
+{% endcomment %}
+
+{% if product and product.metafields.preorder.enabled.value %}
+  {% render 'preorder-info', product: product %}
+
+  <script>
+    (function () {
+      var form = document.querySelector('form[action*="/cart/add"]');
+      if (!form) return;
+      var buttons = form.querySelectorAll(
+        'button[type="submit"], input[type="submit"], button[name="add"]'
+      );
+      buttons.forEach(function (btn) {
+        if (btn.dataset.preorderLabelApplied) return;
+        btn.dataset.preorderLabelApplied = 'true';
+        var label = btn.querySelector('span') || btn;
+        if (label && label.textContent.trim()) {
+          label.textContent = {{ block.settings.button_label | default: 'Pre-Order Now' | json }};
+        }
+      });
+    })();
+  </script>
+
+  <style>
+    .preorder-badge {
+      display: block;
+      margin: 0.75rem 0;
+      padding: 0.75rem 1rem;
+      background: {{ block.settings.background_color }};
+      color: {{ block.settings.text_color }};
+      border-radius: {{ block.settings.corner_radius }}px;
+    }
+    .preorder-badge__label { font-weight: 700; display: block; }
+    .preorder-badge__message { display: block; margin-top: 0.25rem; }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Pre-Order Badge",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Pre-order button label",
+      "default": "Pre-Order Now"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Badge background color",
+      "default": "#FF6B00"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Badge text color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Badge corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pre-Order Badge"
+    }
+  ]
+}
+{% endschema %}
