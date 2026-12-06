@@ -3,7 +3,7 @@
 
 name = "Pre-Order Manager"
 client_id = "05214e6719e5002b8d6aecfb08228b23"
-handle = "pre-order-manager"
+handle = "pre-order-manager-digitrix"
 application_url = "https://preorder-manager-alpha.vercel.app"
 embedded = true
 
