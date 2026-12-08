@@ -130,3 +130,11 @@ setting allows the checkout.
 MVP code complete and committed locally. **Not yet built/run against a
 live store** — `npm install` / `npm run build` and a dev-store test are
 the first setup steps above, and no GitHub push has been made yet.
+
+---
+
+## Built by Ali Haider
+
+Senior Full Stack Developer & WordPress expert from Karachi — founder of [Digitrix](https://digitrix.net) and [ToolsVato](https://toolsvato.com). 48+ live projects (24 WordPress/Shopify + 24 JavaScript/MERN), 7 free Shopify apps.
+
+Hire me / see the full portfolio: [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/?utm_source=github&utm_medium=referral)
