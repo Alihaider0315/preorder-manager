@@ -1,6 +1,8 @@
 {% comment %}
   Pre-Order info snippet.
   Expects: product (defaults to the global product object)
+  Optional: show_dispatch_note (boolean) + dispatch_note (text) from the
+  block settings — a merchant-written note shown under the message.
   Reads metafields set by the Pre-Order Manager admin:
     product.metafields.preorder.enabled   (boolean)
     product.metafields.preorder.ship_date (date, 1970-01-01 = unset)
@@ -17,6 +19,9 @@
     </span>
     {% if preorder_message and preorder_message != blank %}
       <span class="preorder-badge__message">{{ preorder_message }}</span>
+    {% endif %}
+    {% if show_dispatch_note and dispatch_note != blank %}
+      <span class="preorder-badge__dispatch-note">{{ dispatch_note }}</span>
     {% endif %}
   </div>
 {% endif %}
