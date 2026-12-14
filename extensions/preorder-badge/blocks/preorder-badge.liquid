@@ -9,7 +9,7 @@
 {% endcomment %}
 
 {% if product and product.metafields.preorder.enabled.value %}
-  {% render 'preorder-info', product: product %}
+  {% render 'preorder-info', product: product, show_dispatch_note: block.settings.show_dispatch_note, dispatch_note: block.settings.dispatch_note %}
 
   <script>
     (function () {
@@ -40,6 +40,7 @@
     }
     .preorder-badge__label { font-weight: 700; display: block; }
     .preorder-badge__message { display: block; margin-top: 0.25rem; }
+    .preorder-badge__dispatch-note { display: block; margin-top: 0.25rem; font-size: 0.9em; opacity: 0.85; }
   </style>
 {% endif %}
 
@@ -53,6 +54,20 @@
       "id": "button_label",
       "label": "Pre-order button label",
       "default": "Pre-Order Now"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dispatch_note",
+      "label": "Show dispatch note",
+      "info": "Shown under the pre-order message, only on products with pre-order enabled.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "dispatch_note",
+      "label": "Dispatch note",
+      "info": "Tell customers what happens after they pre-order, e.g. when they will be emailed.",
+      "default": "We'll email you as soon as your order ships."
     },
     {
       "type": "color",
