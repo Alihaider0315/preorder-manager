@@ -27,6 +27,9 @@ badge and a pre-order call to action, per product, in a couple of clicks.
   Badge” block for the product template that:
   - renders only when `preorder.enabled` is `true`,
   - shows “Pre-Order — ships {date}” plus the custom message,
+  - optional merchant-editable **dispatch note** (block settings: toggle +
+    text, e.g. “We'll email you as soon as your order ships.”) shown under
+    the message, only on pre-order-enabled products,
   - relabels the product form's add-to-cart button to “Pre-Order Now”
     (configurable label, graceful no-op if the theme has no standard
     product form).
