@@ -51,7 +51,8 @@
     "eslint-config-prettier": "^10.0.1",
     "prettier": "^3.2.4",
     "typescript": "^5.2.2",
-    "vite": "^6.2.2"
+    "vite": "^8.3.8",
+    "vite-tsconfig-paths": "^6.1.1"
   },
   "workspaces": {
     "packages": [
@@ -66,14 +67,14 @@
     "@graphql-codegen/client-preset": "4.7.0",
     "@graphql-codegen/typescript-operations": "4.5.0",
     "minimatch": "9.0.5",
-    "vite": "^6.2.2"
+    "vite": "^8.3.8"
   },
   "overrides": {
     "@graphql-tools/url-loader": "8.0.16",
     "@graphql-codegen/client-preset": "4.7.0",
     "@graphql-codegen/typescript-operations": "4.5.0",
     "minimatch": "9.0.5",
-    "vite": "^6.2.2"
+    "vite": "^8.3.8"
   },
   "description": "Pre-Order Manager \u2014 sell products on pre-order when out of stock, with expected ship dates stored in product metafields."
 }
